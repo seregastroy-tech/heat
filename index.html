@@ -246,6 +246,9 @@ body:has(#timer.on) .micfab{bottom:calc(150px + env(safe-area-inset-bottom))}
 .vstat{position:fixed;left:14px;right:96px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:61;padding:12px 16px;border-radius:18px;background:rgba(var(--bg-rgb),.92);border:1px solid var(--line);font-size:15px;line-height:1.35;backdrop-filter:blur(12px);transition:bottom .3s}
 body:has(#timer.on) .vstat{bottom:calc(152px + env(safe-area-inset-bottom))}
 .vstat b{color:var(--hot2)}.vstat.err{border-color:var(--err)}
+.vbar{position:fixed;left:0;right:0;bottom:0;z-index:62;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(var(--bg-rgb),.96);border-top:1px solid var(--line);backdrop-filter:blur(12px)}
+.vbar p{margin:0 0 8px;font-size:14px;color:var(--soft)}.vbar .vr{display:flex;gap:8px;align-items:center}.vbar input{flex:1;min-width:0;font-size:17px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:inherit}
+.vbar .btn{min-height:46px;padding:0 16px;font-size:15px}.vbar .x{background:none;border:0;color:var(--mute);font-size:22px;padding:0 6px}
 .timer{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(var(--bg-rgb),.85);backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
 .timer.on{transform:none}
 .timer .wrap{display:flex;align-items:center;gap:10px;padding-top:12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
@@ -729,7 +732,7 @@ function renderTrain(){
     ${wn ? `<div class="note${/разгруз/i.test(wn) ? ' warn' : ''}">${esc(wn)}</div>` : ''}
     ${day.notes.length ? `<div class="note">${esc(day.notes.join('\n'))}</div>` : ''}
     <div id="list">${day.ex.map(card).join('')}</div>
-    ${day.nolog ? '' : `<button class="micfab" id="mic" type="button" aria-label="Надиктовать подход голосом">🎤</button><div class="vstat" id="vstat" role="status" hidden></div>`}
+    ${day.nolog ? '' : `<button class="micfab" id="mic" type="button" aria-label="Надиктовать подход голосом">🎤</button><div class="vstat" id="vstat" role="status" hidden></div><form class="vbar" id="vbar" hidden><p>Нажми 🎤 на клавиатуре и продиктуй, например: «жим 80 на 10, запас 1». Потом «Записать».</p><div class="vr"><input id="vin" type="text" enterkeyhint="done" autocomplete="off" placeholder="80 на 10"><button class="btn" type="submit">Записать</button><button class="x" type="button" id="vx" aria-label="Закрыть">✕</button></div></form>`}
     ${day.nolog ? '' : `<button class="btn save" id="save">Записать в дневник</button>`}
     <div class="msg" id="msg" role="status"></div>
     <div class="ops"><button class="lnk" id="reset">Начать тренировку заново</button></div>`;
@@ -831,15 +834,24 @@ function applyVoice(text){
     vstat('✓ Заметка к «' + esc(e.n) + '»: ' + esc(p.note));
   }
 }
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function openVbar(hint){ const b = $('vbar'); if (!b) return; b.hidden = false; const i = $('vin'); i.value = ''; i.focus(); if (hint) vstat(hint, 1); }
+$('trainBody').addEventListener('submit', ev => {
+  if (ev.target.id !== 'vbar') return; ev.preventDefault();
+  const t = $('vin').value.trim(); if (!t) { $('vin').focus(); return; }
+  $('vin').value = ''; $('vin').blur(); $('vbar').hidden = true; applyVoice(t);
+});
 $('trainBody').addEventListener('click', ev => {
+  if (ev.target.id === 'vx') { $('vbar').hidden = true; $('vin').blur(); return; }
   if (ev.target.id !== 'mic') return;
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (IOS || !SR) { openVbar(); return; }
   if (!SR) { vstat('Этот браузер не умеет распознавать голос. Открой сайт в Safari или Chrome. Или нажми на поле веса и продиктуй через микрофон на клавиатуре.', 1); return; }
   if (REC) { try { REC.stop(); } catch(e){} return; }
   const btn = ev.target;
   REC = new SR(); REC.lang = 'ru-RU'; REC.interimResults = true; REC.maxAlternatives = 1; REC.continuous = false;
   let fin = '', last = '', silT = 0, hardT = 0, done = false;
-  const finish = () => { if (done) return; done = true; clearTimeout(silT); clearTimeout(hardT); btn.classList.remove('rec'); const r = REC; REC = null; try { r && r.abort(); } catch(e){} const t = (fin || last).trim(); if (t) applyVoice(t); };
+  const finish = () => { if (done) return; done = true; clearTimeout(silT); clearTimeout(hardT); btn.classList.remove('rec'); const r = REC; REC = null; try { r && r.abort(); } catch(e){} const t = (fin || last).trim(); if (t) applyVoice(t); else openVbar('Не расслышал. Продиктуй через микрофон на клавиатуре.'); };
   REC.onstart = () => { btn.classList.add('rec'); vstat('Слушаю… Скажи, например: <b>«жим 80 на 10, запас 1»</b>'); };
   REC.onresult = r => { let s = '', f = ''; for (let k = 0; k < r.results.length; k++) { const res = r.results[k]; s += res[0].transcript; if (res.isFinal) f = s; } last = s; if (f) fin = f; vstat('🎙 ' + esc(s)); clearTimeout(silT); silT = setTimeout(() => { try { REC && REC.stop(); } catch(e){} }, 1600); };
   REC.onerror = e => { if (e.error === 'aborted') return; finish(); vstat(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Нет доступа к микрофону. Разреши его для сайта в настройках браузера.' : e.error === 'no-speech' ? 'Ничего не услышал, нажми и скажи ещё раз.' : 'Ошибка распознавания: ' + esc(e.error), 1); };
