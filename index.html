@@ -732,7 +732,7 @@ function renderTrain(){
     ${wn ? `<div class="note${/разгруз/i.test(wn) ? ' warn' : ''}">${esc(wn)}</div>` : ''}
     ${day.notes.length ? `<div class="note">${esc(day.notes.join('\n'))}</div>` : ''}
     <div id="list">${day.ex.map(card).join('')}</div>
-    ${day.nolog ? '' : `<button class="micfab" id="mic" type="button" aria-label="Надиктовать подход голосом">🎤</button><div class="vstat" id="vstat" role="status" hidden></div><form class="vbar" id="vbar" hidden><p>Нажми 🎤 на клавиатуре и продиктуй, например: «жим 80 на 10, запас 1». Потом «Записать».</p><div class="vr"><input id="vin" type="text" enterkeyhint="done" autocomplete="off" placeholder="80 на 10"><button class="btn" type="submit">Записать</button><button class="x" type="button" id="vx" aria-label="Закрыть">✕</button></div></form>`}
+    ${day.nolog ? '' : `<button class="micfab" id="mic" type="button" aria-label="Надиктовать подход голосом">🎤</button><div class="vstat" id="vstat" role="status" hidden></div><form class="vbar" id="vbar" hidden><p>Нажми 🎤 на клавиатуре и скажи, например: «жим 80 на 10, запас 1». Запишется само через 2 секунды.</p><div class="vr"><input id="vin" type="text" enterkeyhint="done" autocomplete="off" placeholder="80 на 10"><button class="btn" type="submit">Записать</button><button class="x" type="button" id="vx" aria-label="Закрыть">✕</button></div></form>`}
     ${day.nolog ? '' : `<button class="btn save" id="save">Записать в дневник</button>`}
     <div class="msg" id="msg" role="status"></div>
     <div class="ops"><button class="lnk" id="reset">Начать тренировку заново</button></div>`;
@@ -835,11 +835,21 @@ function applyVoice(text){
   }
 }
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-function openVbar(hint){ const b = $('vbar'); if (!b) return; b.hidden = false; const i = $('vin'); i.value = ''; i.focus(); if (hint) vstat(hint, 1); }
+/* iOS: клавиатура перекрывает fixed-плашку снизу. Держим строку ввода над клавиатурой через visualViewport. */
+function placeVbar(){ const b = $('vbar'); if (!b || b.hidden) return; const vv = window.visualViewport; if (!vv) return;
+  const kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop); b.style.bottom = kb + 'px'; }
+if (window.visualViewport) { visualViewport.addEventListener('resize', placeVbar); visualViewport.addEventListener('scroll', placeVbar); }
+let vAuto = 0;
+function openVbar(hint){ const b = $('vbar'); if (!b) return; b.hidden = false; b.style.bottom = '0px'; const i = $('vin'); i.value = ''; i.focus({ preventScroll: true }); placeVbar(); setTimeout(placeVbar, 350); setTimeout(placeVbar, 800); if (hint) vstat(hint, 1); }
+/* Диктовка закончилась (текст не меняется 2,2 с) и в нём есть вес и повторы — записываем сами, без кнопки. */
+document.addEventListener('input', ev => { if (ev.target.id !== 'vin') return; clearTimeout(vAuto);
+  const t = ev.target.value.trim(); const d = curDay(); if (!t || !d) return;
+  const p = parseVoice(t, d); if (p.w === undefined || p.r === undefined) return;
+  vAuto = setTimeout(() => { const b = $('vbar'); if (b && !b.hidden && $('vin').value.trim() === t) b.requestSubmit(); }, 2200); });
 $('trainBody').addEventListener('submit', ev => {
   if (ev.target.id !== 'vbar') return; ev.preventDefault();
   const t = $('vin').value.trim(); if (!t) { $('vin').focus(); return; }
-  $('vin').value = ''; $('vin').blur(); $('vbar').hidden = true; applyVoice(t);
+  clearTimeout(vAuto); $('vin').value = ''; $('vin').blur(); $('vbar').hidden = true; applyVoice(t);
 });
 $('trainBody').addEventListener('click', ev => {
   if (ev.target.id === 'vx') { $('vbar').hidden = true; $('vin').blur(); return; }
