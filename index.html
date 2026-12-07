@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#002417">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HEAT">
 <title>HEAT · персональные тренировки</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -331,6 +337,51 @@ details.help summary{cursor:pointer;font-weight:700;color:var(--ink)}
 .shoot:active{transform:scale(.92)}
 @media(max-width:400px){.sr,.hd{grid-template-columns:22px minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) 48px;gap:4px}.ck{width:48px}.scheme{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.rvi img{transform:none;clip-path:none}html{scroll-behavior:auto}}
+
+/* ---- питание и напоминания ---- */
+#p-food h2,#p-remind h2{font-family:var(--disp);font-size:20px;text-transform:uppercase;margin:26px 0 12px}
+.fin{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px var(--body);padding:0 12px}
+select.fin{padding-right:6px}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fgrid label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.fgrid .w2{grid-column:span 2}
+@media (max-width:560px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ftot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 0}
+.ftot div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.ftot b{display:block;font-family:var(--disp);font-size:24px;color:var(--hot)}
+.ftot span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.fsm{font-size:13px;color:var(--mute);margin:10px 0 0}
+.fsum{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.fbh{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}.fbh span{color:var(--soft)}
+.fbb{height:8px;background:var(--card2);border-radius:8px;overflow:hidden}.fbb i{display:block;height:100%;background:var(--grad)}
+.ov{color:var(--hot2)!important}.fbb i.ov{background:var(--hot2)}
+.fmeal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin:12px 0}
+.fmh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.fmh span{font-size:12px;color:var(--mute);white-space:nowrap}
+.fmn{flex:1;min-width:0;background:none;border:0;color:var(--ink);font:700 17px var(--disp);text-transform:uppercase;padding:6px 0}
+.fx{width:36px;height:36px;border-radius:10px;color:var(--mute);font-size:16px;flex:none}
+.fit{display:grid;grid-template-columns:minmax(0,1fr) 64px 14px 82px 36px;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.fit small{color:var(--mute);font-size:11px}
+.fg{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px var(--body);text-align:center;width:100%}
+.fk{text-align:right;line-height:1.2}
+.fadd{display:grid;grid-template-columns:minmax(0,1fr) 64px auto;gap:6px;margin-top:8px}
+.fbtn{min-height:46px;padding:0 16px;border-radius:99px;background:var(--grad);color:var(--on);font-weight:800;font-size:14px}
+.fbtn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.frow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.fcust{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-top:10px;display:grid;gap:8px}
+.fgrid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.rmon{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.rmi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin:10px 0;display:grid;gap:8px;transition:opacity .2s}
+.rmi.off{opacity:.5}
+.rmh{display:flex;align-items:center;gap:12px;font-size:16px}
+.sw{position:relative;width:50px;height:30px;flex:none}.sw input{position:absolute;opacity:0;inset:0;margin:0}
+.sw i{position:absolute;inset:0;border-radius:99px;background:var(--card2);border:1px solid var(--line);transition:background .2s}
+.sw i:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--ink);transition:transform .2s}
+.sw input:checked+i{background:var(--hot)}.sw input:checked+i:after{transform:translateX(20px)}
+.sw input:focus-visible+i{outline:2px solid var(--hot2);outline-offset:2px}
+.rmd{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rmd button{min-width:40px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--mute);font-weight:700;font-size:13px}
+.rmd button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--on)}
+.rmev{width:auto;height:36px;font-size:13px}
 </style>
 </head>
 <body>
@@ -461,6 +512,8 @@ details.help summary{cursor:pointer;font-weight:700;color:var(--ink)}
     <button role="tab" data-t="train" aria-selected="true">Тренировка</button>
     <button role="tab" data-t="journal" aria-selected="false">Дневник</button>
     <button role="tab" data-t="photos" aria-selected="false">Фото</button>
+    <button role="tab" data-t="food" aria-selected="false">Питание</button>
+    <button role="tab" data-t="remind" aria-selected="false">Напоминания</button>
     <button role="tab" data-t="intro" aria-selected="false">Вводные</button>
     <button role="tab" data-t="coach" aria-selected="false" hidden id="coachTab">Подопечные</button>
   </div></nav>
@@ -470,6 +523,8 @@ details.help summary{cursor:pointer;font-weight:700;color:var(--ink)}
     </section>
     <section class="pane" id="p-journal" hidden></section>
     <section class="pane" id="p-photos" hidden></section>
+    <section class="pane" id="p-food" hidden></section>
+    <section class="pane" id="p-remind" hidden></section>
     <section class="pane intro" id="p-intro" hidden></section>
     <section class="pane" id="p-coach" hidden></section>
   </main>
@@ -581,7 +636,14 @@ if (!DEMO) {
     async deletePhoto(row){
       ok(await sb.storage.from('progress').remove([row.path]));
       ok(await sb.from('photos').delete().eq('id', row.id));
-    }
+    },
+    async nutrition(uid){ const d = ok(await sb.from('nutrition').select('data').eq('user_id', uid).maybeSingle()); return d ? d.data : null; },
+    async saveNutrition(uid, data){ ok(await sb.from('nutrition').upsert({ user_id:uid, data, updated_at:new Date().toISOString() })); },
+    async reminders(){ const d = ok(await sb.from('reminder_settings').select('items').eq('user_id', ME.id).maybeSingle()); return d ? { items: d.items } : null; },
+    async saveReminders(items){ ok(await sb.from('reminder_settings').upsert({ user_id:ME.id, tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Makassar', items, updated_at:new Date().toISOString() })); },
+    async savePushSub(j){ ok(await sb.from('push_subs').upsert({ endpoint:j.endpoint, user_id:ME.id, p256dh:j.keys.p256dh, auth:j.keys.auth, ua:navigator.userAgent.slice(0,200) })); },
+    async testPush(){ const { data, error } = await sb.functions.invoke('push', { body: {} }); if (error) throw error; return data; },
+    async vapidKey(){ const r = await fetch(SUPABASE_URL + '/functions/v1/push', { headers: { apikey: SUPABASE_ANON_KEY } }); const j = await r.json(); if (!j.publicKey) throw new Error('сервер уведомлений не отвечает'); return j.publicKey; }
   };
 } else {
   const KEY = 'heat-demo-db';
@@ -621,7 +683,14 @@ if (!DEMO) {
       const data = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
       db.photos = db.photos || []; db.photos.push({ id: db.seq++, client_id:id, taken_on, angle, path: id + '/' + Date.now(), data }); save();
     },
-    async deletePhoto(row){ db.photos = db.photos.filter(p => p.id !== row.id); save(); }
+    async deletePhoto(row){ db.photos = db.photos.filter(p => p.id !== row.id); save(); },
+    async nutrition(uid){ return (db.food || {})[uid] || null; },
+    async saveNutrition(uid, data){ db.food = db.food || {}; db.food[uid] = data; save(); },
+    async reminders(){ return store.get('heat-demo-rem'); },
+    async saveReminders(items){ store.set('heat-demo-rem', { items }); },
+    async savePushSub(){ throw new Error('в демо-режиме уведомлений нет'); },
+    async testPush(){ return { sent: 0 }; },
+    async vapidKey(){ throw new Error('в демо-режиме уведомлений нет'); }
   };
 }
 
@@ -1246,10 +1315,189 @@ $('csave').onclick = async () => {
   if (!$('p-photos').hidden) renderPhotos();
 };
 
+/* =====================================================================
+   ПИТАНИЕ: калькулятор КБЖУ и рацион
+   ===================================================================== */
+const FOODS = [
+  ['Куриная грудка (сырая)',113,23.6,1.9,0.4],['Индейка, филе (сырое)',114,24,1.5,0],['Говядина постная (сырая)',158,22,7,0],
+  ['Свинина, вырезка (сырая)',142,19.4,7.1,0],['Фарш говяжий 15%',215,18,15,0],['Лосось (сырой)',208,20,13,0],
+  ['Треска (сырая)',82,18,0.7,0],['Тунец консервированный в с/с',116,25,1,0],['Креветки (варёные)',95,20,1,0],
+  ['Яйцо куриное (1 шт ≈ 55 г)',157,12.7,11.5,0.7],['Яичный белок',48,11,0.2,0.7],['Творог 0%',71,16.5,0,1.3],
+  ['Творог 2%',103,18,2,3.3],['Творог 5%',121,17.2,5,1.8],['Греческий йогурт 2%',66,9.3,2,3.6],['Кефир 1%',40,3,1,4],
+  ['Молоко 2,5%',52,2.8,2.5,4.7],['Сыр твёрдый',356,25,27,0],['Протеин сывороточный',380,75,5,7],
+  ['Овсянка (сухая)',366,12,6,60],['Гречка (сухая)',343,12.6,3.3,62],['Рис белый (сухой)',344,6.7,0.7,78.9],
+  ['Рис бурый (сухой)',337,7.4,1.8,72.9],['Макароны из твёрдых сортов (сухие)',344,12,1.1,70],['Булгур (сухой)',342,12.3,1.3,63],
+  ['Киноа (сухая)',368,14,6,64],['Картофель',77,2,0.4,16.3],['Батат',86,1.6,0.1,20],['Хлеб цельнозерновой',247,13,3.4,41],
+  ['Хлеб белый',265,8,3.2,49],['Лаваш тонкий',277,9,1.2,56],['Хлебцы',300,10,3,57],['Банан',96,1.5,0.5,21],
+  ['Яблоко',47,0.4,0.4,9.8],['Ягоды',45,1,0.4,8],['Апельсин',43,0.9,0.2,8.1],['Огурец',15,0.8,0.1,2.8],
+  ['Помидор',20,0.6,0.2,4.2],['Брокколи',34,2.8,0.4,6.6],['Овощная смесь',40,2,0.3,7],['Салат листовой',14,1.2,0.3,1.3],
+  ['Авокадо',160,2,14.7,1.8],['Масло оливковое',898,0,99.8,0],['Масло сливочное',748,0.5,82.5,0.8],['Орехи грецкие',654,15,65,7],
+  ['Миндаль',609,18.6,53.7,13],['Арахисовая паста',588,25,50,20],['Фасоль консервированная',99,6.7,0.3,17],['Нут (сухой)',364,19,6,61],
+  ['Чечевица (сухая)',352,24,1.1,63],['Мёд',304,0.3,0,82],['Шоколад тёмный 70%',598,7.8,42.6,45.9],['Сахар',399,0,0,99.8]
+];
+const ACT = [[1.2,'Сидячая работа, без шагов'],[1.375,'Тренировки 3 раза + мало шагов'],[1.55,'Тренировки 4 раза + 8–10 тыс. шагов'],[1.725,'Тренировки 5–6 раз или физическая работа']];
+const GOAL = [[-0.20,'Сушка жёсткая (−20%)'],[-0.15,'Сушка (−15%)'],[0,'Поддержание'],[0.10,'Набор массы (+10%)']];
+let FD = null, FD_UID = null;
+const r0 = v => Math.round(v), r1 = v => Math.round(v * 10) / 10;
+const defMeals = () => ['Завтрак','Обед','Перекус','Ужин'].map(n => ({ name: n, items: [] }));
+function calcTarget(c){
+  const w = num(c.w), h = num(c.h), a = num(c.age); if (!(w > 0 && h > 0 && a > 0)) return null;
+  const bmr = 10 * w + 6.25 * h - 5 * a + (c.sex === 'f' ? -161 : 5);
+  const tdee = bmr * (+c.act || 1.55), kcal = tdee * (1 + (+c.goal));
+  const p = w * (num(c.pk) || 2), f = w * (num(c.fk) || 0.8), carb = Math.max(0, (kcal - p * 4 - f * 9) / 4);
+  return { bmr, tdee, kcal, p, f, c: carb };
+}
+const itemM = it => { const k = (num(it.g) || 0) / 100; return { k: it.k * k, p: it.p * k, f: it.f * k, c: it.c * k }; };
+const sumM = arr => arr.reduce((s, x) => ({ k: s.k + x.k, p: s.p + x.p, f: s.f + x.f, c: s.c + x.c }), { k:0, p:0, f:0, c:0 });
+async function loadFood(uid){
+  if (FD && FD_UID === uid) return FD;
+  let d = null;
+  try { d = await api.nutrition(uid); } catch (e) { d = null; }
+  FD = d && d.meals ? d : { calc: { sex:'m', age:'', h:'', w:'', act:'1.55', goal:'-0.15', pk:'2', fk:'0.8' }, meals: defMeals() };
+  FD_UID = uid; return FD;
+}
+let fdT = 0;
+function saveFood(){ clearTimeout(fdT); fdT = setTimeout(async () => { try { await api.saveNutrition(FD_UID, FD); $('fdsv') && ($('fdsv').textContent = 'Сохранено ✓'); } catch (e) { $('fdsv') && ($('fdsv').textContent = 'Не сохранилось: ' + humanErr(e)); } }, 600); }
+async function renderFood(){
+  const P = $('p-food'); if (!FD) P.innerHTML = '<p style="color:var(--mute)">Загружаю…</p>';
+  await loadFood(ME.id); drawFood();
+}
+function bar(v, t, lab, unit){ const pc = t ? Math.min(100, v / t * 100) : 0, over = t && v > t * 1.05;
+  return `<div class="fb"><div class="fbh"><b>${lab}</b><span${over ? ' class="ov"' : ''}>${r0(v)}${t ? ' / ' + r0(t) : ''} ${unit}</span></div><div class="fbb"><i style="width:${pc}%"${over ? ' class="ov"' : ''}></i></div></div>`; }
+function drawFood(){
+  const c = FD.calc, T = calcTarget(c), all = sumM(FD.meals.flatMap(m => m.items.map(itemM)));
+  const sel = (id, arr, v) => `<select class="fin" id="${id}">${arr.map(([x, l]) => `<option value="${x}"${String(x) === String(v) ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  $('p-food').innerHTML = `
+    <h2 style="margin-top:6px">Калькулятор КБЖУ</h2>
+    <div class="fgrid">
+      <label>Пол<select class="fin" id="f_sex"><option value="m"${c.sex !== 'f' ? ' selected' : ''}>Мужской</option><option value="f"${c.sex === 'f' ? ' selected' : ''}>Женский</option></select></label>
+      <label>Возраст<input class="fin" id="f_age" inputmode="numeric" value="${esc(c.age)}" placeholder="38"></label>
+      <label>Рост, см<input class="fin" id="f_h" inputmode="numeric" value="${esc(c.h)}" placeholder="180"></label>
+      <label>Вес, кг<input class="fin" id="f_w" inputmode="decimal" value="${esc(c.w)}" placeholder="96"></label>
+      <label class="w2">Активность${sel('f_act', ACT, c.act)}</label>
+      <label class="w2">Цель${sel('f_goal', GOAL, c.goal)}</label>
+      <label>Белок, г на кг<input class="fin" id="f_pk" inputmode="decimal" value="${esc(c.pk)}"></label>
+      <label>Жиры, г на кг<input class="fin" id="f_fk" inputmode="decimal" value="${esc(c.fk)}"></label>
+    </div>
+    ${T ? `<div class="ftot"><div><b>${r0(T.kcal)}</b><span>ккал</span></div><div><b>${r0(T.p)}</b><span>белок, г</span></div><div><b>${r0(T.f)}</b><span>жиры, г</span></div><div><b>${r0(T.c)}</b><span>углеводы, г</span></div></div>
+      <p class="fsm">Обмен в покое ${r0(T.bmr)} ккал, расход за день ~${r0(T.tdee)} ккал. Норма: минус 0,5–1% веса в неделю на сушке. Если 2 недели вес стоит, срежь 150–200 ккал.</p>`
+      : `<div class="note">Впиши возраст, рост и вес, и я посчитаю норму.</div>`}
+    <h2>Рацион на день</h2>
+    <div class="fsum">${bar(all.k, T && T.kcal, 'Калории', 'ккал')}${bar(all.p, T && T.p, 'Белок', 'г')}${bar(all.f, T && T.f, 'Жиры', 'г')}${bar(all.c, T && T.c, 'Углеводы', 'г')}</div>
+    ${FD.meals.map((m, mi) => { const s = sumM(m.items.map(itemM)); return `<div class="fmeal">
+      <div class="fmh"><input class="fmn" data-mn="${mi}" value="${esc(m.name)}" aria-label="Название приёма пищи"><span>${r0(s.k)} ккал · Б${r0(s.p)} Ж${r0(s.f)} У${r0(s.c)}</span><button class="fx" data-mdel="${mi}" aria-label="Удалить приём пищи">✕</button></div>
+      ${m.items.map((it, ii) => { const x = itemM(it); return `<div class="fit"><span class="fnm">${esc(it.n)}</span><input class="fg" data-g="${mi}.${ii}" inputmode="decimal" value="${esc(it.g)}" aria-label="Граммы"><small>г</small><span class="fk">${r0(x.k)} ккал<br><small>Б${r1(x.p)} Ж${r1(x.f)} У${r1(x.c)}</small></span><button class="fx" data-idel="${mi}.${ii}" aria-label="Убрать">✕</button></div>`; }).join('')}
+      <div class="fadd"><input class="fin" list="foodlist" data-add="${mi}" placeholder="+ продукт, напр. «греч»"><input class="fin fgq" data-addg="${mi}" inputmode="decimal" placeholder="г"><button class="fbtn" data-addb="${mi}">Добавить</button></div>
+    </div>`; }).join('')}
+    <div class="frow"><button class="fbtn ghost" id="fmadd">+ Приём пищи</button><button class="fbtn ghost" id="fcust">+ Свой продукт</button></div>
+    <div class="fcust" id="fcbox" hidden><input class="fin" id="fc_n" placeholder="Название"><div class="fgrid4"><input class="fin" id="fc_k" inputmode="decimal" placeholder="ккал"><input class="fin" id="fc_p" inputmode="decimal" placeholder="Б"><input class="fin" id="fc_f" inputmode="decimal" placeholder="Ж"><input class="fin" id="fc_c" inputmode="decimal" placeholder="У"></div><p class="fsm">На 100 г, как на упаковке.</p><button class="fbtn" id="fc_ok">Сохранить продукт</button></div>
+    <p class="fsm" id="fdsv">Всё сохраняется само.</p>
+    <datalist id="foodlist">${[...FOODS.map(f => f[0]), ...((FD.custom || []).map(f => f[0]))].map(n => `<option value="${esc(n)}">`).join('')}</datalist>`;
+}
+function findFood(n){ n = String(n || '').trim().toLowerCase(); const all = [...FOODS, ...(FD.custom || [])];
+  return all.find(f => f[0].toLowerCase() === n) || all.find(f => f[0].toLowerCase().startsWith(n)) || (n.length >= 3 && all.find(f => f[0].toLowerCase().includes(n))); }
+$('p-food').addEventListener('change', ev => {
+  const t = ev.target, c = FD.calc, map = { f_sex:'sex', f_age:'age', f_h:'h', f_w:'w', f_act:'act', f_goal:'goal', f_pk:'pk', f_fk:'fk' };
+  if (map[t.id]) { c[map[t.id]] = t.value.trim(); saveFood(); drawFood(); return; }
+  if (t.dataset.mn != null) { FD.meals[+t.dataset.mn].name = t.value.trim() || 'Приём пищи'; saveFood(); return; }
+  if (t.dataset.g != null) { const [a, b] = t.dataset.g.split('.').map(Number); FD.meals[a].items[b].g = t.value.trim(); saveFood(); drawFood(); }
+});
+$('p-food').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.mdel != null) { if (FD.meals[+b.dataset.mdel].items.length && !confirmTwice(b, 'Удалить? Ещё раз')) return; FD.meals.splice(+b.dataset.mdel, 1); }
+  else if (b.dataset.idel != null) { const [a, i] = b.dataset.idel.split('.').map(Number); FD.meals[a].items.splice(i, 1); }
+  else if (b.dataset.addb != null) {
+    const mi = +b.dataset.addb, inp = document.querySelector(`[data-add="${mi}"]`), gq = document.querySelector(`[data-addg="${mi}"]`);
+    const f = findFood(inp.value); if (!f) { inp.focus(); inp.placeholder = 'Не нашёл. Выбери из списка или добавь свой продукт'; inp.value = ''; return; }
+    FD.meals[mi].items.push({ n: f[0], g: gq.value.trim() || '100', k: f[1], p: f[2], f: f[3], c: f[4] });
+  }
+  else if (b.id === 'fmadd') FD.meals.push({ name: 'Приём пищи ' + (FD.meals.length + 1), items: [] });
+  else if (b.id === 'fcust') { $('fcbox').hidden = !$('fcbox').hidden; return; }
+  else if (b.id === 'fc_ok') {
+    const n = $('fc_n').value.trim(), v = ['k','p','f','c'].map(k => num($('fc_' + k).value));
+    if (!n || v.some(x => isNaN(x))) { $('fc_n').focus(); return; }
+    FD.custom = (FD.custom || []).filter(x => x[0] !== n); FD.custom.push([n, ...v]);
+  } else return;
+  saveFood(); drawFood();
+});
+
+/* =====================================================================
+   НАПОМИНАНИЯ: push-уведомления (сайт на экране «Домой»)
+   ===================================================================== */
+const WD = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const REM_DEF = () => [
+  { id:'train', title:'Тренировка 💪', body:'Сегодня по плану тренировка. Открой программу и вперёд.', times:['18:00'], days:[0,1,3,4], on:true, tab:'train' },
+  { id:'food', title:'Поесть 🍽', body:'Время приёма пищи. Белок в каждой тарелке.', times:['08:00','13:00','16:30','19:30'], days:[0,1,2,3,4,5,6], on:true, tab:'food' },
+  { id:'water', title:'Вода 💧', body:'Выпей стакан воды.', times:['10:00','12:00','14:00','16:00','18:00'], days:[0,1,2,3,4,5,6], on:true, tab:'train' },
+  { id:'photo', title:'Фото прогресса 📸', body:'Пора сделать фото: спереди, сбоку и сзади, при том же свете.', times:['10:00'], days:[6], every:2, on:true, tab:'photos' },
+  { id:'weigh', title:'Взвешивание ⚖️', body:'Утром натощак, после туалета. Запиши вес.', times:['07:30'], days:[0,3,5], on:false, tab:'food' }
+];
+let RM = null;
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const pushOk = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+const b64u = s => { const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, ch => ch.charCodeAt(0)); };
+let VK = null;
+async function renderRemind(){
+  const P = $('p-remind');
+  if (!VK && !DEMO) api.vapidKey().then(k => VK = k).catch(() => {});
+  if (!RM) { P.innerHTML = '<p style="color:var(--mute)">Загружаю…</p>'; try { RM = await api.reminders(); } catch (e) { RM = null; } if (!RM || !Array.isArray(RM.items) || !RM.items.length) RM = { items: REM_DEF() }; }
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const perm = 'Notification' in window ? Notification.permission : 'none';
+  let head;
+  if (DEMO) head = `<div class="note warn">В демо-режиме уведомления не отправляются: нет базы.</div>`;
+  else if (ios && !standalone()) head = `<div class="note warn"><b>Сначала добавь сайт на экран «Домой».</b> На iPhone уведомления приходят только так.\n1. Открой этот сайт в Safari.\n2. Нажми «Поделиться» (квадрат со стрелкой вверх).\n3. «На экран “Домой”» → «Добавить».\n4. Открой HEAT с рабочего стола и зайди сюда снова.</div>`;
+  else if (!pushOk()) head = `<div class="note warn">Этот браузер не умеет уведомления. Открой сайт в Safari (iPhone, iOS 16.4+) или Chrome (Android).</div>`;
+  else if (perm === 'denied') head = `<div class="note warn">Уведомления запрещены. Включи их: Настройки → Уведомления → HEAT.</div>`;
+  else head = `<div class="rmon"><button class="fbtn" id="rmEnable">${perm === 'granted' ? 'Уведомления включены ✓ Обновить' : '🔔 Включить уведомления'}</button><button class="fbtn ghost" id="rmTest"${perm === 'granted' ? '' : ' hidden'}>Прислать тест</button></div>`;
+  P.innerHTML = `<h2 style="margin-top:6px">Напоминания</h2>${head}
+    <p class="fsm">Часовой пояс: ${esc(Intl.DateTimeFormat().resolvedOptions().timeZone)}. Время пиши через запятую: 08:00, 13:00.</p>
+    ${RM.items.map((it, i) => `<div class="rmi${it.on ? '' : ' off'}">
+      <div class="rmh"><label class="sw"><input type="checkbox" data-on="${i}"${it.on ? ' checked' : ''}><i></i></label><b>${esc(it.title)}</b></div>
+      <input class="fin" data-t="${i}" value="${esc(it.times.join(', '))}" inputmode="numeric" aria-label="Время">
+      <div class="rmd">${WD.map((d, k) => `<button data-d="${i}.${k}" aria-pressed="${it.days.includes(k)}">${d}</button>`).join('')}${it.id === 'photo' ? `<select class="fin rmev" data-ev="${i}"><option value="1"${(it.every || 1) == 1 ? ' selected' : ''}>каждую неделю</option><option value="2"${it.every == 2 ? ' selected' : ''}>раз в 2 недели</option><option value="4"${it.every == 4 ? ' selected' : ''}>раз в 4 недели</option></select>` : ''}</div>
+    </div>`).join('')}
+    <button class="fbtn" id="rmSave">Сохранить напоминания</button>
+    <p class="fsm" id="rmMsg"></p>`;
+}
+async function subscribePush(){
+  const m = $('rmMsg');
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') { m.textContent = 'Без разрешения уведомления не придут.'; renderRemind(); return; }
+    const reg = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VK || (VK = await api.vapidKey())) });
+    await api.savePushSub(sub.toJSON());
+    await api.saveReminders(RM.items);
+    m.textContent = 'Готово ✓ Напоминания будут приходить на этот телефон.'; await renderRemind();
+    $('rmMsg').textContent = 'Готово ✓ Напоминания будут приходить на этот телефон. Нажми «Прислать тест», чтобы проверить.';
+  } catch (e) { m.textContent = 'Не получилось включить: ' + humanErr(e); }
+}
+$('p-remind').addEventListener('click', async ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.id === 'rmEnable') return subscribePush();
+  if (b.id === 'rmTest') { b.disabled = true; try { const r = await api.testPush(); $('rmMsg').textContent = r && r.sent ? 'Отправил ✓ Уведомление придёт через пару секунд.' : 'На этом телефоне нет подписки. Нажми «Включить уведомления».'; } catch (e) { $('rmMsg').textContent = 'Ошибка: ' + humanErr(e); } b.disabled = false; return; }
+  if (b.dataset.d) { const [i, k] = b.dataset.d.split('.').map(Number), d = RM.items[i].days; const j = d.indexOf(k); if (j >= 0) d.splice(j, 1); else d.push(k); d.sort(); b.setAttribute('aria-pressed', j < 0); return; }
+  if (b.id === 'rmSave') {
+    document.querySelectorAll('#p-remind [data-t]').forEach(inp => { const i = +inp.dataset.t;
+      RM.items[i].times = inp.value.split(/[,;\s]+/).map(s => s.replace('.', ':').trim()).filter(s => /^\d{1,2}:\d{2}$/.test(s)).map(s => s.padStart(5, '0')); });
+    try { await api.saveReminders(RM.items); $('rmMsg').textContent = 'Сохранено ✓'; } catch (e) { $('rmMsg').textContent = 'Не сохранилось: ' + humanErr(e); }
+  }
+});
+$('p-remind').addEventListener('change', ev => {
+  const t = ev.target;
+  if (t.dataset.on != null) { RM.items[+t.dataset.on].on = t.checked; t.closest('.rmi').classList.toggle('off', !t.checked); }
+  if (t.dataset.ev != null) RM.items[+t.dataset.ev].every = +t.value;
+});
+
 /* ---------- tabs ---------- */
+const TABS = ['train','journal','photos','food','remind','intro','coach'];
 function showTab(t){
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
-  ['train','journal','photos','intro','coach'].forEach(k => $('p-' + k).hidden = k !== t);
+  TABS.forEach(k => $('p-' + k).hidden = k !== t);
+  if (t === 'food') renderFood();
+  if (t === 'remind') renderRemind();
   if (t === 'photos') renderPhotos();
   if (t === 'journal') renderJournal();
   if (t === 'intro') renderIntro();
@@ -1353,7 +1601,8 @@ async function boot(){
   try { await loadMine(); } catch (e) { $('trainBody').innerHTML = `<div class="note warn">Не удалось загрузить: ${esc(humanErr(e))}</div>`; }
   const P = PROG;
   $('hSub').textContent = P && P.days.length ? `${P.title || 'Твоя программа'} · сегодня ${S.day}${P.maxWeek ? ', неделя ' + S.week : ''}` : 'Программа скоро появится';
-  showTab('train');
+  const h = location.hash.slice(1);
+  showTab(TABS.includes(h) && (h !== 'coach' || ME.role === 'coach') ? h : 'train');
 }
 function showLanding(){
   $('land').hidden = false; $('app').hidden = true;
