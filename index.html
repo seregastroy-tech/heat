@@ -194,7 +194,8 @@ footer.ft a{color:var(--soft)}
 .ahero p{margin:8px 0 0;color:var(--soft)}
 .aw{max-width:760px}
 .tabs{position:sticky;top:calc(64px + env(safe-area-inset-top));z-index:20;background:rgba(var(--bg-rgb),.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.tabs .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
+.tabs .wrap{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;padding-bottom:8px}
+@media (max-width:600px){.tabs button{min-height:36px;padding:0 11px;font-size:13px}}
 .tabs button{flex:none;min-height:42px;padding:0 16px;border-radius:99px;font-weight:800;font-size:14px;color:var(--mute);background:rgba(255,255,255,.05)}
 .tabs button[aria-selected=true]{background:var(--grad);color:var(--on);box-shadow:var(--glow)}
 .pane{padding-top:22px}
@@ -512,8 +513,8 @@ select.fin{padding-right:6px}
     <button role="tab" data-t="train" aria-selected="true">Тренировка</button>
     <button role="tab" data-t="journal" aria-selected="false">Дневник</button>
     <button role="tab" data-t="photos" aria-selected="false">Фото</button>
-    <button role="tab" data-t="food" aria-selected="false">Питание</button>
-    <button role="tab" data-t="remind" aria-selected="false">Напоминания</button>
+    <button role="tab" data-t="food" aria-selected="false">🍽 Питание</button>
+    <button role="tab" data-t="remind" aria-selected="false">🔔 Напоминания</button>
     <button role="tab" data-t="intro" aria-selected="false">Вводные</button>
     <button role="tab" data-t="coach" aria-selected="false" hidden id="coachTab">Подопечные</button>
   </div></nav>
